@@ -15,6 +15,19 @@ every texture, model, animation, sound effect and note of music is generated pro
 > **RAAPAKAL (രാപ്പകൽ, "night and day") — Kerala, 1957.** The game has a new name and has moved fifty years on. The 1905 game, with its nine missions,
 > is kept complete on the `kayal-1905-final` branch. The 1957 game is free roam for now, and the story will come later.
 
+## Version 22 — toward a realistic look (first pass)
+
+- **Light and colour:** the old grade lifted the blacks into a haze, cut the colour and laid a heavy warm filter
+  over everything, which is much of why the world looked like a cartoon. Blacks are deep again, colour is natural,
+  a filmic curve gives contrast; the daytime sky is a deep blue with bluish distance haze, and the sun is stronger.
+- **Weathered buildings:** limewash never quite even, rain streaks, a ragged band of rising damp and a contact
+  shadow at the foot of every wall; clay roofs blackened and mossed by the monsoon; wood gone grey.
+- **Vehicles rebuilt:** clear-coated paint that reflects the sky, chrome, glass, rubber tyres with painted rims and
+  chrome caps, lamps that glow after dark (and a headlight beam on what you drive), number plates, laterite dust low
+  on the body. The bus has a rounded bonnet, grille, mudguards, a Malayalam destination board, lettering, canvas
+  window blinds, seats inside, a luggage carrier and ladder; the car, lorry and jeep are reworked likewise.
+  Each model's fixed parts are merged per material, so the detail costs few draw calls.
+
 ## Version 21 — everything collides
 
 - **Vehicles are solid end to end.** A vehicle was a single circle at its middle, so a bus's nose and tail went
