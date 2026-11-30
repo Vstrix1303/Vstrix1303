@@ -6,6 +6,7 @@ import { TEX } from './textures.js';
 import { getHeight } from './heightfield.js';
 import { addBox, addPlatform, addRamp, addCircle, addInterior, groundAt, pointInBox, onPlatform } from './physics.js';
 import { REAL, hasReal, realMaterial } from './assets.js';
+import { weathered } from './weather.js';
 
 export function makeMaterials() {
   const std = (o) => new THREE.MeshStandardMaterial({ roughness: 0.9, metalness: 0, vertexColors: true, ...o });
@@ -23,6 +24,8 @@ export function makeMaterials() {
       sack: realMaterial('sack', { repeat: 2.5, tint: [1.1, 1.0, 0.85] }),
     });
   }
+  // age and weather (src/weather.js)
+  for (const [k, kind] of [['wall', 'wall'], ['laterite', 'laterite'], ['stone', 'laterite'], ['roof', 'roof'], ['thatch', 'thatch'], ['plank', 'wood'], ['wood', 'wood']]) weathered(mats[k], kind);
   return mats;
 }
 function baseMaterials(std) {

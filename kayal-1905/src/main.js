@@ -372,8 +372,8 @@ async function boot() {
     u.uGodCol.value.copy(env.sun.color);
     u.uNight.value = env.night;
     u.uWarm.value = smoothstep(0.62, 0.1, env.sunDir.y) * env.dayLight * (1 - env.rain);
-    u.uExposure.value = 1.04 + env.night * 0.5 + env.rain * 0.12 * env.dayLight;
-    u.uSat.value = 0.9 - env.rain * 0.12;
+    u.uExposure.value = 0.98 + env.night * 0.5 + env.rain * 0.14 * env.dayLight;
+    u.uSat.value = 1.06 - env.rain * 0.16 - env.night * 0.1;
     u.uHurt.value = Math.max(ui.hurtV, G.started ? smoothstep(45, 5, player.health) * 0.6 : 0);
 
     camera.updateMatrixWorld();

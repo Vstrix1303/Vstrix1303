@@ -69,9 +69,11 @@ const GradeShader = {
       c *= mix(shadowTint, hiTint, smoothstep(0.05, 0.65, l));
       c = pow(c, vec3(1.0 / 2.2));
       // the era's look: a warm colour filter over everything, blacks lifted into haze
-      vec3 filt = mix(vec3(1.0, 0.97, 0.9), vec3(1.0, 0.92, 0.78), uWarm);
-      c = mix(c, c * filt + vec3(0.046, 0.038, 0.026), 0.75 * (1.0 - uNight * 0.75));
-      c = mix(c, c * c * (3.0 - 2.0 * c), 0.10);
+      // a light period warmth only (it used to lift the blacks into a haze and flatten everything); then a filmic
+      // contrast curve that keeps deep shade deep and highlights rolling off
+      vec3 filt = mix(vec3(1.0, 0.985, 0.95), vec3(1.0, 0.95, 0.86), uWarm);
+      c = mix(c, c * filt + vec3(0.008, 0.006, 0.004), 0.5 * (1.0 - uNight * 0.75));
+      c = mix(c, c * c * (3.0 - 2.0 * c), 0.22);
       vec2 q = vUv - 0.5;
       float vig = smoothstep(0.85, 0.2, length(q * vec2(1.0, 0.85)) );
       c *= mix(1.0, vig, uVig * 0.35);
