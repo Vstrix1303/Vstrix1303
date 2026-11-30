@@ -6,7 +6,7 @@ import { lookFor, OLD_OUTFITS } from './wardrobe.js';
 import { WEAPONS, GUNS, makeWeapon, makeGun, makeShield, gunStats } from './weapons.js';
 import { segmentBlocked } from './physics.js';
 import { getHeight, PLAY_LIMIT } from './heightfield.js';
-import { groundAt, resolve, pointInBox, interiorAt } from './physics.js';
+import { groundAt, resolve, resolveVehicles, pointInBox, interiorAt } from './physics.js';
 import { clamp, damp, angleDamp, lerp, smoothstep } from './util.js';
 
 export class Player {
@@ -305,7 +305,7 @@ export class Player {
       if (this.health <= 0) { this.vel.x = damp(this.vel.x, 0, 8, dt); this.vel.z = damp(this.vel.z, 0, 8, dt); }
       this.pos.x += this.vel.x * dt; this.pos.z += this.vel.z * dt;
       this.pos.x = clamp(this.pos.x, -PLAY_LIMIT, PLAY_LIMIT); this.pos.z = clamp(this.pos.z, -PLAY_LIMIT, PLAY_LIMIT);
-      resolve(this.pos, 0.34, this.pos.y);
+      resolve(this.pos, 0.34, this.pos.y); if (!this.swimming) resolveVehicles(this.pos, 0.34);
       let ground = groundAt(this.pos.x, this.pos.z, this.pos.y + 0.3);
       this.onDeck = ground > getHeight(this.pos.x, this.pos.z) + 0.05;
       if (this.swimming) ground = -0.25;

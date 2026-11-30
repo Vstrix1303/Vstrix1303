@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { GB, TRS, boxGeo, hipRoofGeo, gableRoofGeo, gableEndGeo } from './geo.js';
 import { TEX } from './textures.js';
 import { getHeight } from './heightfield.js';
-import { addBox, addPlatform, addRamp, addCircle, addInterior } from './physics.js';
+import { addBox, addPlatform, addRamp, addCircle, addInterior, groundAt, pointInBox, onPlatform } from './physics.js';
 import { REAL, hasReal, realMaterial } from './assets.js';
 
 export function makeMaterials() {
@@ -58,6 +58,7 @@ export class Builder {
     this.m = new THREE.Matrix4();
     this.ox = 0; this.oy = 0; this.oz = 0; this.ry = 0;
     this.yards = []; this.keepClear = []; this.marks = []; this.lamps = []; this.smokes = [];
+    this.solids = [];       // every upright box / cylinder / ball placed, for autoColliders()
   }
   // geometry is merged per material *per 150 m tile*, so whatever is off-screen or outside the
   // shadow camera is skipped instead of the whole world being drawn every pass
@@ -77,6 +78,7 @@ export class Builder {
   box(mat, w, h, d, x, y, z, o = {}) {
     const geo = boxGeo(w, h, d, o.tile || 2);
     const m = this.m.clone().multiply(TRS(x, y + h / 2, z, o.rx || 0, o.ry || 0, o.rz || 0));
+    if (!o.rx && !o.rz && !o.ghost) { const p = this.world(x, y, z); this.solids.push([0, p.x, p.y, p.z, w / 2, h, d / 2, this.ry + (o.ry || 0)]); }
     this.gb(mat, !o.big && Math.max(w, h, d) < SMALL).add(geo, m, o.col);
     geo.dispose();
     return this;
@@ -84,6 +86,7 @@ export class Builder {
   cyl(mat, rt, rb, h, x, y, z, o = {}) {
     const geo = new THREE.CylinderGeometry(rt, rb, h, o.seg || 8, 1, o.open || false);
     const m = this.m.clone().multiply(TRS(x, y + h / 2, z, o.rx || 0, o.ry || 0, o.rz || 0));
+    if (!o.rx && !o.rz && !o.ghost) { const p = this.world(x, y, z); this.solids.push([1, p.x, p.y, p.z, Math.max(rt, rb), h, 0, 0]); }
     this.gb(mat, !o.big && Math.max(rt, rb) * 2 < SMALL && h < SMALL).add(geo, m, o.col, o.uv || [Math.max(1, Math.round(rb * 3)), Math.max(1, h / 2)]);
     geo.dispose();
     return this;
@@ -91,6 +94,7 @@ export class Builder {
   sphere(mat, r, x, y, z, o = {}) {
     const geo = new THREE.SphereGeometry(r, o.seg || 8, o.rings || 6);
     const m = this.m.clone().multiply(TRS(x, y, z, 0, 0, 0, o.sx || 1, o.sy || 1, o.sz || 1));
+    if (!o.ghost) { const p = this.world(x, y - r * (o.sy || 1), z); this.solids.push([1, p.x, p.y, p.z, r * Math.max(o.sx || 1, o.sz || 1) * 0.9, 2 * r * (o.sy || 1), 0, 0]); }
     this.gb(mat, !o.big && r * 2 * Math.max(o.sx || 1, o.sy || 1, o.sz || 1) < SMALL).add(geo, m, o.col, [1, 1]);
     geo.dispose();
     return this;
@@ -177,6 +181,32 @@ export class Builder {
     const p = this.world(x, 0, z);
     return addBox(p.x, p.z, hw, hd, this.ry + ry, this.oy + top, bot == null ? -1e9 : this.oy + bot);
     return this;
+  }
+  // Everything solid that stands on the ground gets collision, unless it already has some: posts, poles, fences,
+  // carts, crates, stalls, counters, furniture, haystacks. Left out: what is overhead (bottom above knee height),
+  // what is too low to stop anyone (under 0.45 m), very thin things (under 12 cm), tilted pieces, and steps and
+  // plinths you walk up onto (low and wide, or with a walkable platform at their top).
+  autoColliders() {
+    let n = 0;
+    for (const [kind, x, y, z, hx, h, hz, ry] of this.solids) {
+      const g = groundAt(x, z, y + 0.3), bot = y - g, top = bot + h;
+      if (bot > 0.6 || top < 0.45 || g < -0.6) continue;
+      if (kind === 0) {
+        if (h < 0.35) continue;                                                  // slabs, treads, steps, shelves, boards
+        if (Math.min(hx, hz) < 0.06 && Math.max(hx, hz) < 0.3) continue;
+        if (top < 0.85 && Math.min(hx, hz) > 0.6) continue;                    // a plinth, a step, a low platform
+        if (pointInBox(x, z, -0.05)) continue;                                  // inside a wall that already collides
+        const pl = onPlatform(x, z); if (pl && (pl.y1 != null || Math.abs(pl.y - (y + h)) < 0.25)) continue;   // stairs; what you stand on
+        addBox(x, z, Math.max(hx, 0.05), Math.max(hz, 0.05), ry, y + h - 0.05, y - 0.3).auto = 1; n++;
+      } else {
+        if (hx < 0.06) continue;
+        if (top < 0.85 && hx > 0.6) continue;
+        if (pointInBox(x, z, -0.05)) continue;
+        addBox(x, z, hx * 0.85, hx * 0.85, Math.PI / 4, y + h - 0.05, y - 0.3).auto = 2; n++;
+      }
+    }
+    this.solids = [];
+    return n;
   }
   circle(x, z, r) { const p = this.world(x, 0, z); addCircle(p.x, p.z, r); return this; }
   ramp(x, z, hw, hd, y0, y1) {

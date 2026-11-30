@@ -14,7 +14,7 @@ import { NPC } from './npc.js';
 import { Horse, Boat } from './entities.js';
 import { CAST, Quadruped, Elephant, Bird, makeVallam, makeKettuvallam, SKIN, makeStick } from './characters.js';
 import { makeRng, TAU, damp, angleDamp } from './util.js';
-import { groundAt, interiorAt, pointInBox } from './physics.js';
+import { groundAt, interiorAt, pointInBox, movers, refreshBodies } from './physics.js';
 import { Ride } from './vehicles.js';
 import { FX } from './fx.js';
 import { Combat } from './combat.js';
@@ -154,6 +154,7 @@ export async function buildWorld(scene, progress) {
   W.horse.usable = false;
   // ---- 1957: a bicycle at the tharavadu gate, and the panchayat's jeep beside its office
   W.rides = [];
+  movers.push(() => W.rides.map((r) => r.body()));
   {               // leaning on open ground just outside the gate, not on any step or ledge
     const hg = SPOTS.homeGate;
     let x = hg.x + 3, z = hg.z + 6;
@@ -172,7 +173,7 @@ export async function buildWorld(scene, progress) {
       W.rides.push(new Ride(scene, 'jeep', x, z, s.ry + Math.PI / 2));
     }
   }
-  for (const r of W.rides) G.interactables.push({ pos: r.pos, r: r.kind === 'jeep' ? 3.2 : 2.4, label: r.spec.on, cond: () => G.player.mode === 'foot' && !G.activity && !r.rider, action: () => G.player.mountHorse(r) });
+  for (const r of W.rides) G.interactables.push({ pos: r.pos, r: r.kind === 'jeep' ? 3.2 : 2.4, label: r.spec.on, cond: () => G.player.mode === 'foot' && !G.activity && !r.rider && !r.flooded, action: () => G.player.mountHorse(r) });
   for (const b of W.vallams) G.interactables.push({ pos: b.pos, r: 3.6, label: 'Board the vallam', cond: () => W.boatsUnlocked && G.player.mode === 'foot' && !G.activity, action: () => G.player.mountBoat(b) });
   G.interactables.push({ pos: W.horse.pos, r: 2.8, label: 'Mount the horse', cond: () => W.horse.usable && G.player.mode === 'foot', action: () => G.player.mountHorse(W.horse) });
 
@@ -430,6 +431,7 @@ export async function buildWorld(scene, progress) {
     for (const b of W.vallams) b.update(dt);
     for (const b of W.extraBoats) b.update(dt);
     W.horse.update(dt);
+    refreshBodies();
     for (const r of W.rides) r.update(dt);
     fx.update(dt);
     for (const r of W.riders) r.update(dt);

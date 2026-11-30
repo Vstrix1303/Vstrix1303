@@ -15,6 +15,20 @@ every texture, model, animation, sound effect and note of music is generated pro
 > **RAAPAKAL (രാപ്പകൽ, "night and day") — Kerala, 1957.** The game has a new name and has moved fifty years on. The 1905 game, with its nine missions,
 > is kept complete on the `kayal-1905-final` branch. The 1957 game is free roam for now, and the story will come later.
 
+## Version 21 — everything collides
+
+- **Vehicles are solid end to end.** A vehicle was a single circle at its middle, so a bus's nose and tail went
+  through walls. Every vehicle is now a capsule its own length and width: it stops nose-first against a wall, slides
+  along at a glancing angle, shoves a parked car, and cannot pass through traffic. Traffic waits for parked and
+  driven vehicles in its way. Running people down works along the whole body.
+- **People walk round vehicles** instead of through them, and you cannot walk through a parked bus.
+- **Into the water.** No more invisible stop at the water's edge: you can drive in. Wading slows you; past each
+  vehicle's depth (a bicycle 0.75 m … a bus 1.5 m) the engine drowns, you swim out, and the vehicle stays on the
+  bottom.
+- **Props collide.** Anything solid standing on the ground — posts, poles, fences, carts, crates, stalls, counters,
+  furniture, haystacks — now has collision (about 1,400 pieces that had none), worked out from the geometry itself.
+  Steps, plinths, stair treads and slabs stay walkable; every staircase and doorway was checked.
+
 ## Version 20 — better-looking people
 
 - **Real skin.** MakeHuman's photographic skins, reduced to their detail (pores, creases, lips, nails, paler palms

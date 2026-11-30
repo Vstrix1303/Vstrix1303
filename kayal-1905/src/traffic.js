@@ -7,7 +7,7 @@ import * as THREE from 'three';
 import { G } from './state.js';
 import { ROADS, CANAL, getHeight } from './heightfield.js';
 import { ROAD_W } from './terrain.js';
-import { groundAt } from './physics.js';
+import { groundAt, movers, vehicleBodies } from './physics.js';
 import { Human, CAST, SKIN } from './human.js';
 import { Quadruped, makeVallam, makePaddle } from './characters.js';
 import { makeCart, makeJutka } from './structures.js';
@@ -105,6 +105,12 @@ class Traveller {
       if (Math.abs(t.pos.x - this.pos.x) > 12 || Math.abs(t.pos.z - this.pos.z) > 12) continue;
       if (Math.sin(t.yaw) * fx + Math.cos(t.yaw) * fz < 0.3) continue;          // oncoming traffic is in its own lane
       if (ahead(t.pos.x, t.pos.z, t.half * 0.7, t.reach * 0.4)) return t;
+    }
+    if (this.kind !== 'walker') for (const o of vehicleBodies()) {
+      if (o.ref === this || all.includes(o.ref)) continue;
+      if (Math.abs(o.pos.x - this.pos.x) > 16 || Math.abs(o.pos.z - this.pos.z) > 16) continue;
+      const h = Math.max(0, o.len / 2 - o.r), ox = Math.sin(o.yaw) * h, oz = Math.cos(o.yaw) * h;
+      for (const k of [-1, -0.5, 0, 0.5, 1]) if (ahead(o.pos.x + ox * k, o.pos.z + oz * k, o.r)) return o.ref.rider ? 'player' : 'ride';
     }
     if (this.kind !== 'walker' && this.ignoreT <= 0) for (const n of G.npcs) {
       if (!n.active || !n.root.visible || Math.abs(n.pos.x - this.pos.x) > 7 || Math.abs(n.pos.z - this.pos.z) > 7) continue;
@@ -335,6 +341,8 @@ export function setupTraffic(scene, W, mats) {
     list.push(new CanalBoat(scene, { name: 'Launch serang', roads: ['canal'], speed: 3.0, half: 1.0, reach: 12, lane: 0.25, turn: [8, 10], look: { ...VM[3] }, launch: true, far: 220 }));
   }
   W.traffic = list;
+  // cars, lorries, buses and bicycles on the road are solid to everything else
+  movers.push(() => { const out = []; for (const t of list) if (t.active && (t.kind === 'motor' || t.kind === 'cyclist')) out.push({ pos: t.pos, yaw: t.yaw, len: t.kind === 'motor' ? t.len : 1.8, r: t.kind === 'motor' ? t.wid / 2 : 0.3, ref: t }); return out; });
 
   const tmp = new THREE.Vector3(), fwd = new THREE.Vector3();
   let tick = 0, last = null;
@@ -367,7 +375,7 @@ export function setupTraffic(scene, W, mats) {
     const ride = new Ride(scene, t.vk, t.pos.x, t.pos.z, t.yaw, { color: t.color });
     ride.speed = 0; ride.stolen = true;
     W.rides.push(ride);
-    const it = { pos: ride.pos, r: ride.spec.radius + 2.2, label: ride.spec.on, cond: () => G.player.mode === 'foot' && !G.activity && !ride.rider, action: () => G.player.mountHorse(ride) };
+    const it = { pos: ride.pos, r: ride.spec.radius + 2.2, label: ride.spec.on, cond: () => G.player.mode === 'foot' && !G.activity && !ride.rider && !ride.flooded, action: () => G.player.mountHorse(ride) };
     G.interactables.push(it); ride.inter = it; stolen.push(ride);
     t.despawn();
     // the driver, on the road beside it

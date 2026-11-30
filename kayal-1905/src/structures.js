@@ -890,6 +890,7 @@ export function buildStructures(scene) {
   // 1957: what fifty years added to the village (placed last, around everything else)
   buildTowns(b, rng, SPOTS);
   buildEra57(b, rng, SPOTS, scene, lampPost);
+  G.autoColliders = b.autoColliders();
   const meshes = b.finish(scene, mats);
   // far tiles are hidden outright (they are a few pixels across, and fogged)
   const tiles = Object.values(meshes);

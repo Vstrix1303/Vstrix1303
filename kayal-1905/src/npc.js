@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { G } from './state.js';
 import { Human, CAST, makeStick, makeLantern, makeCane, makeSlate, Quadruped } from './characters.js';
 import { getHeight } from './heightfield.js';
-import { groundAt, resolve, segmentBlocked } from './physics.js';
+import { groundAt, resolve, resolveVehicles, segmentBlocked } from './physics.js';
 import { clamp, damp, angleDamp, angleDiff, lerp } from './util.js';
 
 const coneGeo = (() => {
@@ -137,6 +137,7 @@ export class NPC {
     const st = Math.min(d, sp * dt);
     this.pos.x += dx / d * st; this.pos.z += dz / d * st;
     if (collide) resolve(this.pos, 0.34, this.pos.y);
+    if (!this.attached && !this.fixedY) resolveVehicles(this.pos, 0.34);          // walk round a parked bus, not through it
     this.speed = sp;
     return d;
   }
@@ -179,7 +180,7 @@ export class NPC {
       this.stun -= dt;
       this.pos.x += (this.kx || 0) * dt; this.pos.z += (this.kz || 0) * dt;
       this.kx *= 0.85; this.kz *= 0.85;
-      resolve(this.pos, 0.34, this.pos.y);
+      resolve(this.pos, 0.34, this.pos.y); resolveVehicles(this.pos, 0.34);
       state = 'idle';
     } else if (this.hostile) {
       this.attackT -= dt;

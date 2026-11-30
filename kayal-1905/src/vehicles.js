@@ -6,7 +6,7 @@
 import * as THREE from 'three';
 import { G } from './state.js';
 import { getHeight } from './heightfield.js';
-import { groundAt, resolve } from './physics.js';
+import { groundAt, resolveCapsule, capsuleVsVehicles } from './physics.js';
 import { damp, clamp, angleDiff } from './util.js';
 import { makeVallam } from './characters.js';
 
@@ -182,11 +182,11 @@ class Engine {
 
 // ---------------------------------------------------------------- what the player can ride
 const SPEC = {
-  bicycle: { make: makeBicycle, max: 5.2, sprint: 7.6, acc: 2.6, brake: 6, rev: 0, turn: 2.4, radius: 0.4, camDist: 4.4, camHead: 1.75, pose: 'cycle', seat: [0, 0.05, -0.16], icon: 'bike', on: 'Ride the bicycle', off: 'Get off the bicycle', bell: true },
-  car: { make: makeCar, max: 13, sprint: 19, acc: 5, brake: 10, rev: 4, turn: 1.5, radius: 1.0, len: 4.4, camDist: 7.4, camHead: 2.0, pose: 'drive', seat: [-0.38, -0.25, 0.0], icon: 'jeep', on: 'Drive the car', off: 'Get out of the car', engine: true },
-  lorry: { make: makeLorry, max: 10, sprint: 13.5, acc: 2.8, brake: 7, rev: 3, turn: 1.0, radius: 1.5, len: 6.6, camDist: 11, camHead: 3.3, pose: 'drive', seat: [-0.45, 0.4, 1.0], icon: 'jeep', on: 'Drive the lorry', off: 'Get out of the lorry', engine: true },
-  bus: { make: makeBus, max: 9, sprint: 12, acc: 2.2, brake: 6, rev: 2.5, turn: 0.85, radius: 1.8, len: 8.4, camDist: 13.5, camHead: 3.8, pose: 'drive', seat: [-0.6, 0.5, 2.4], icon: 'jeep', on: 'Drive the bus', off: 'Get out of the bus', engine: true },
-  jeep: { make: makeJeep, len: 3.6, max: 11, sprint: 16, acc: 4.5, brake: 9, rev: 3.5, turn: 1.6, radius: 1.05, camDist: 7.2, camHead: 2.1, pose: 'drive', seat: [-0.35, 0.14, -0.08], icon: 'jeep', on: 'Drive the jeep', off: 'Get out of the jeep', engine: true },
+  bicycle: { make: makeBicycle, max: 5.2, sprint: 7.6, acc: 2.6, brake: 6, rev: 0, turn: 2.4, radius: 0.4, camDist: 4.4, camHead: 1.75, pose: 'cycle', seat: [0, 0.05, -0.16], wid: 0.3, len: 1.8, drown: 0.75, icon: 'bike', on: 'Ride the bicycle', off: 'Get off the bicycle', bell: true },
+  car: { make: makeCar, max: 13, sprint: 19, acc: 5, brake: 10, rev: 4, turn: 1.5, radius: 1.0, wid: 0.82, len: 4.4, drown: 0.9, camDist: 7.4, camHead: 2.0, pose: 'drive', seat: [-0.38, -0.25, 0.0], icon: 'jeep', on: 'Drive the car', off: 'Get out of the car', engine: true },
+  lorry: { make: makeLorry, max: 10, sprint: 13.5, acc: 2.8, brake: 7, rev: 3, turn: 1.0, radius: 1.5, wid: 1.15, len: 6.6, drown: 1.3, camDist: 11, camHead: 3.3, pose: 'drive', seat: [-0.45, 0.4, 1.0], icon: 'jeep', on: 'Drive the lorry', off: 'Get out of the lorry', engine: true },
+  bus: { make: makeBus, max: 9, sprint: 12, acc: 2.2, brake: 6, rev: 2.5, turn: 0.85, radius: 1.8, wid: 1.16, len: 8.4, drown: 1.5, camDist: 13.5, camHead: 3.8, pose: 'drive', seat: [-0.6, 0.5, 2.4], icon: 'jeep', on: 'Drive the bus', off: 'Get out of the bus', engine: true },
+  jeep: { make: makeJeep, len: 3.6, wid: 0.8, drown: 1.0, max: 11, sprint: 16, acc: 4.5, brake: 9, rev: 3.5, turn: 1.6, radius: 1.05, camDist: 7.2, camHead: 2.1, pose: 'drive', seat: [-0.35, 0.14, -0.08], icon: 'jeep', on: 'Drive the jeep', off: 'Get out of the jeep', engine: true },
 };
 export class Ride {
   constructor(scene, kind, x, z, yaw, o = {}) {
@@ -199,8 +199,11 @@ export class Ride {
     scene.add(this.root);
     this.sync();
   }
+  body() { return { pos: this.pos, yaw: this.yaw, len: this.spec.len || 1.8, r: this.spec.wid ?? this.spec.radius, ref: this }; }
   drive(dt, wx, wz, sprint) {
-    const S = this.spec, wl = Math.hypot(wx, wz);
+    const S = this.spec;
+    if (this.flooded) { wx = wz = 0; }                // a drowned engine goes nowhere
+    const wl = Math.hypot(wx, wz);
     let target = 0; this.yawRate = 0;
     if (wl > 0.1) {
       const want = Math.atan2(wx, wz), diff = angleDiff(this.yaw, want);
@@ -217,19 +220,62 @@ export class Ride {
     this.speed += clamp(target - this.speed, -a * dt, a * dt);
   }
   step(dt) {
+    const S = this.spec, len = S.len || 1.8, r = S.wid ?? S.radius;
+    // water: wading drags; past its depth the engine floods, the rider swims out, and it settles on the bottom
+    const depth = -getHeight(this.pos.x, this.pos.z);
+    if (depth > 0.2) {
+      const drag = clamp(1 - (depth - 0.2) / Math.max(0.2, S.drown - 0.2), 0.12, 1);
+      const cap = S.max * drag; if (Math.abs(this.speed) > cap) this.speed = damp(this.speed, Math.sign(this.speed) * cap, 3, dt);
+      if (Math.abs(this.speed) > 1 && Math.random() < dt * 10) G.fx?.splash(this.pos, 2, 0.8);
+      if (Math.abs(this.speed) > 0.5 && Math.random() < dt * 1.5) G.audio?.sfx('wade', 0.5);
+    }
+    if (depth > S.drown && !this.flooded) {
+      this.flooded = true; this.sinkT = 0; G.audio?.sfx('splash');
+      if (this.engine) this.engine.set(0, false);
+    }
+    if (this.flooded) {
+      this.sinkT += dt; this.speed = damp(this.speed, 0, 2.5, dt);
+      if (this.rider && this.sinkT > 0.7 && this.rider.dismount) {
+        const pl = this.rider, side = new THREE.Vector3(this.pos.x - Math.cos(this.yaw) * (r + 0.8), 0, this.pos.z + Math.sin(this.yaw) * (r + 0.8));
+        pl.dismount(true, side); pl.pos.y = Math.max(pl.pos.y, -0.25); pl.grounded = false; pl.vy = 0;
+        G.ui?.toast?.('The engine has drowned.');
+      }
+    }
     if (Math.abs(this.speed) > 0.01) {
-      const nx = this.pos.x + Math.sin(this.yaw) * this.speed * dt, nz = this.pos.z + Math.cos(this.yaw) * this.speed * dt;
-      if (getHeight(nx, nz) < -0.4 || Math.abs(nx) > 745 || Math.abs(nz) > 745) this.speed *= 0.5;
+      const fx = Math.sin(this.yaw), fz = Math.cos(this.yaw);
+      const nx = this.pos.x + fx * this.speed * dt, nz = this.pos.z + fz * this.speed * dt;
+      if (Math.abs(nx) > 745 || Math.abs(nz) > 745) this.speed *= 0.5;
       else {
         const ox = this.pos.x, oz = this.pos.z;
-        this.pos.x = nx; this.pos.z = nz; resolve(this.pos, this.spec.radius, this.pos.y);
-        const moved = Math.hypot(this.pos.x - ox, this.pos.z - oz);
-        if (moved < Math.abs(this.speed) * dt * 0.4) { if (Math.abs(this.speed) > 4) G.audio?.sfx('thud', 0.6); this.speed *= 0.6; }
-        // run someone down at speed and they go flying
-        if (this.rider && Math.abs(this.speed) > 3) for (const n of G.npcs) {
-          if (!n.active || n.ko || n.attached || n.noHit) continue;
-          const d = Math.hypot(n.pos.x - this.pos.x, n.pos.z - this.pos.z);
-          if (d < this.spec.radius + 0.5) { n.takeHit(Math.abs(this.speed) * 9, this.pos.x, this.pos.z); n.kx = Math.sin(this.yaw) * this.speed; n.kz = Math.cos(this.yaw) * this.speed; G.audio?.sfx('thud'); }
+        this.pos.x = nx; this.pos.z = nz;
+        // the whole body, nose to tail, against walls, trees and props; then against other vehicles
+        resolveCapsule(this.pos, this.yaw, len, r, this.pos.y + 0.5);
+        const v = capsuleVsVehicles(this.body());
+        if (v.hit) {
+          const o = v.hit.ref;
+          if (o.spec && !o.rider) {                       // a parked ride is shoved, the mover gives up most of it
+            o.pos.x -= v.x * 0.45; o.pos.z -= v.z * 0.45; o.speed = (o.speed || 0) + this.speed * 0.2; o.yaw += (Math.random() - 0.5) * 0.08;
+            this.pos.x += v.x * 0.55; this.pos.z += v.z * 0.55;
+          } else { this.pos.x += v.x; this.pos.z += v.z; if (o.speed != null && !o.spec) { o.speed = 0; o.scareT = Math.max(o.scareT || 0, 3); } }
+          resolveCapsule(this.pos, this.yaw, len, r, this.pos.y + 0.5);
+        }
+        // how much of the step went where it was pointed: a wall head-on stops it, a glancing one slows it
+        const step = this.speed * dt, along = ((this.pos.x - ox) * fx + (this.pos.z - oz) * fz) / (Math.abs(step) > 1e-5 ? step : 1e-5);
+        if (along < 0.85) {
+          const hard = Math.abs(this.speed) * (1 - Math.max(0, along));
+          if (hard > 3.5) { G.audio?.sfx('thud', Math.min(1, hard / 10)); if (this.rider) this.rider.shake = Math.max(this.rider.shake || 0, Math.min(0.6, hard / 18)); }
+          this.speed *= Math.max(0, Math.min(1, along)) * 0.9;
+        }
+        // run someone down at speed and they go flying: anywhere along the body, not just its middle
+        if (this.rider && Math.abs(this.speed) > 3) {
+          const h = Math.max(0, len / 2 - r);
+          for (const n of G.npcs) {
+            if (!n.active || n.ko || n.attached || n.noHit) continue;
+            const dx = n.pos.x - this.pos.x, dz = n.pos.z - this.pos.z;
+            if (Math.abs(dx) > len || Math.abs(dz) > len) continue;
+            const t = clamp(dx * fx + dz * fz, -h, h), px = dx - fx * t, pz = dz - fz * t;
+            if (px * px + pz * pz < (r + 0.45) * (r + 0.45)) { n.takeHit(Math.abs(this.speed) * 9, this.pos.x, this.pos.z); n.kx = fx * this.speed; n.kz = fz * this.speed; G.audio?.sfx('thud'); }
+          }
         }
       }
     }
@@ -253,7 +299,7 @@ export class Ride {
     if (!this.rider) { this.speed = damp(this.speed, 0, 3, dt); this.yawRate = 0; }
     this.step(dt);
     this.sync();
-    if (this.engine) this.engine.set(this.speed, !!this.rider);
+    if (this.engine) this.engine.set(this.flooded ? 0 : this.speed, !!this.rider && !this.flooded);
     if (Math.abs(this.speed) > 8 && Math.random() < dt * 6) G.fx?.dust(this.pos, 1, 1.0);
   }
 }

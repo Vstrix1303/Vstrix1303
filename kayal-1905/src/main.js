@@ -1,5 +1,7 @@
 // RAAPAKAL — Kerala, 1957. Entry point & main loop.
 import * as THREE from 'three';
+import * as PHYS from './physics.js';
+import { Ride } from './vehicles.js';
 import { Human, CAST } from './human.js';
 import { loadRealTextures, loadHumans } from './assets.js';
 import { G, QUALITY } from './state.js';
@@ -266,6 +268,7 @@ async function boot() {
     encounter: (t) => G.world.encounter?.(t),
     h: getHeight,
     Human, CAST,                       // testing: build people to look at
+    phys: PHYS, Ride,
   };
 
   ui.hideLoading();
