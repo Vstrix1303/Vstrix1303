@@ -15,6 +15,7 @@ import { Horse, Boat } from './entities.js';
 import { CAST, Quadruped, Elephant, Bird, makeVallam, makeKettuvallam, SKIN, makeStick } from './characters.js';
 import { makeRng, TAU, damp, angleDamp } from './util.js';
 import { groundAt, interiorAt, pointInBox, movers, refreshBodies } from './physics.js';
+import { lampsFor } from './vehmat.js';
 import { Ride } from './vehicles.js';
 import { FX } from './fx.js';
 import { Combat } from './combat.js';
@@ -432,6 +433,7 @@ export async function buildWorld(scene, progress) {
     for (const b of W.extraBoats) b.update(dt);
     W.horse.update(dt);
     refreshBodies();
+    lampsFor(G.env.night);                       // vehicle lamps glow after dark
     for (const r of W.rides) r.update(dt);
     fx.update(dt);
     for (const r of W.riders) r.update(dt);
