@@ -1,0 +1,140 @@
+<title>Aerospace &amp; Space Picks</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a research memo for a retail investor
+   IDEA an analyst's ranked coverage sheet: ruled table with verdicts in the margin
+   PICTURE the ranked table itself, with a drawn growth-vs-valuation-risk meter per row
+   COLOUR stone ground, black ink, brick accent, white panels; night #171513
+   TYPE Schibsted Grotesk 700 + Schibsted Grotesk
+   LAYOUT laptop: title + summary across top, full-width ranked table beneath; phone: stacked rows */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#211e1b);--ink:light-dark(#111,#ece8e2);--mute:light-dark(#5b5650,#a8a198);--rule:light-dark(#cfcac2,#3a3530);--brick:light-dark(#c8371e,#ff6a4d);--soft:light-dark(#f3d9d2,#3b211b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;max-width:22ch}
+h2{font-size:26px;line-height:1.15;letter-spacing:-.01em;margin:0 0 14px}
+h3{font-size:19px;margin:0 0 4px;line-height:1.2}
+.lede{font-size:17px;max-width:68ch;margin:0 0 8px}
+.note{font-size:13px;color:var(--mute);margin:0}
+.head{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:22px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:3px solid var(--ink)}
+.facts div{padding:10px 10px 0 0}
+.facts b{display:block;font-size:30px;line-height:1.1;letter-spacing:-.02em}
+.facts span{font-size:13px;color:var(--mute)}
+.scroll{overflow-x:auto;background:var(--panel);border:1px solid var(--rule)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:500;font-size:13px;color:var(--mute);padding:10px 12px;border-bottom:2px solid var(--ink);white-space:nowrap}
+td{padding:12px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.rk{font-size:28px;font-weight:700;line-height:1;width:1%;color:var(--brick)}
+td.co b{display:block;font-size:16px}
+td.co small{color:var(--mute);font-size:13px}
+.nw{white-space:nowrap}
+.meter{display:grid;grid-template-columns:5.5em minmax(60px,1fr);gap:4px 8px;align-items:center;font-size:13px;color:var(--mute);min-width:180px}
+.bar{height:8px;background:var(--rule);position:relative}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--ink)}
+.bar.r i{background:var(--brick)}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border:1px solid var(--ink);white-space:nowrap}
+.tag.spec{border-color:var(--brick);color:var(--brick)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--rule);padding:18px 20px}
+.card p{margin:8px 0 0}
+.card .meta{font-size:13px;color:var(--mute)}
+.card ul{margin:8px 0 0;padding-left:18px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.src{font-size:13px;columns:2;column-gap:32px}
+.src a{color:var(--ink);overflow-wrap:anywhere}
+.warn{border-left:4px solid var(--brick);padding:10px 14px;background:var(--soft);font-size:15px;margin:0 0 18px}
+@media(max-width:900px){.head,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr)}.src{columns:1}
+.stack thead{display:none}.stack tr{display:grid;padding:12px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:4px 0}.stack td::before{content:attr(data-l);font-size:13px;color:var(--mute)}.stack td.rk::before,.stack td.co::before{content:none}.stack td.co{display:block}.meter{min-width:0;width:60%}}
+</style>
+
+<section class="band"><div class="wrap">
+<div class="head">
+<div>
+<h1>Safran and MDA Space lead a nine-stock aerospace and space shortlist</h1>
+<p class="lede">The best mix of fundamentals and price sits with profitable suppliers: engines (Safran, MTU), satellite builders (MDA, OHB, Airbus) and defence electronics (Kongsberg, Hensoldt). Rocket Lab and SpaceX are the growth bets, but they are priced at 40 to 80 times sales.</p>
+<p class="note">Research run 1 Dec 2026 · Figures are the latest reported (Q3/9M 2026) · Not investment advice</p>
+</div>
+<div class="facts">
+<div><b>9</b><span>ranked picks</span></div>
+<div><b>3</b><span>on watchlist</span></div>
+<div><b>5</b><span>listed in EU, trade in €</span></div>
+</div>
+</div>
+<p class="warn">Trade Republic availability: SpaceX's IPO was distributed through Trade Republic. The other names are listed on Xetra, Euronext, Oslo, NYSE or Nasdaq, where Trade Republic normally offers stocks, but I could not check its in-app catalogue from here. Search each name in the app before you buy.</p>
+<div class="scroll"><table class="stack" id="rank"><thead><tr><th>#</th><th>Company</th><th>Focus</th><th>Market cap</th><th>Growth vs valuation risk</th><th>Call</th></tr></thead><tbody></tbody></table></div>
+<p class="note" style="margin-top:8px">Market caps marked ≈ are my estimates from the last price and share count I found, so check a live quote. Bars are my judgement on a 1–5 scale.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Why each one fits the growth story</h2>
+<div class="grid" id="cards"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+<div>
+<h2>Watchlist, not yet a buy</h2>
+<div class="card"><h3>AST SpaceMobile (ASTS)</h3><p>Satellite-to-phone broadband. Guides to $150–200m of 2026 revenue and has about $3.7bn pro forma cash, but burned about $1bn of free cash in H1 2026 and trades at 100–390× sales. Buy only on proof that commercial service is producing revenue.</p></div>
+<div class="card" style="margin-top:12px"><h3>Eutelsat (ETL, Paris)</h3><p>Europe's answer to Starlink: OneWeb LEO with a 340-satellite Airbus reorder. Shares jumped 48% intraday in Oct 2026 on sovereignty headlines. Heavy debt and losses, so it trades on headlines more than on results.</p></div>
+<div class="card" style="margin-top:12px"><h3>Thales (HO, Paris)</h3><p>Supplies payloads for 330 IRIS² satellites and builds Meteosat. A good fit, but I found no Q3 2026 figures, so it is unranked until checked.</p></div>
+</div>
+<div>
+<h2>Gaps and where to look next</h2>
+<div class="card"><ul>
+<li>Live market caps and P/E for Airbus, MTU, Kongsberg and MDA were not in the search results. Check them on finanzen.net, onvista or the Trade Republic stock page.</li>
+<li>Trade Republic availability needs a check in the app, especially OHB (low free float), MDA (TSX/NYSE) and Kongsberg (Oslo).</li>
+<li>Not researched this run: Iridium, Planet Labs, Firefly Aerospace, Intuitive Machines, Avio, SES, Redwire. Look at their latest quarterlies next.</li>
+<li>ETF route for broad exposure: space or aerospace and defence UCITS ETFs available as savings plans on Trade Republic.</li>
+<li>Next catalysts: Rocket Lab Neutron first flight (no earlier than 2027), Airbus FY26 deliveries (target about 870) in Feb 2027, IRIS² contract milestones.</li>
+</ul></div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Sources</h2>
+<div class="src" id="src"></div>
+</div></section>
+
+<script>
+{
+const picks=[
+{n:"Safran",t:"SAF · Euronext Paris",f:"Jet engines (CFM LEAP), aftermarket, equipment",mc:"€121bn",g:4,r:2,c:"Core",th:"Holds over 75% of the narrowbody engine market through CFM, and every LEAP delivered adds decades of high-margin spare-parts and service revenue. Q3 2026 adjusted revenue was €9.0bn, up 14.7%. Guidance for 2026: mid-teens growth, €6.4–6.5bn recurring operating income and €4.7–4.9bn free cash flow. The stock trades at about €293 against an average analyst target near €358. Quality compounder at a fair price.",d:"Kepler's top European A&D pick for 2026"},
+{n:"MDA Space",t:"MDA · TSX / NYSE",f:"Satellite constellations, robotics (Canadarm), geo-intelligence",mc:"≈ US$3–4bn",g:4,r:2,c:"Core",th:"Builds whole LEO constellations (AURORA digital satellite product) and space robotics. Q3 2026 revenue C$498m, up 21.5%, adj. EBITDA C$96m, and guidance raised to C$1.90–1.95bn revenue. Net cash of C$1.33bn and C$3.9bn backlog give it one of the cheapest valuations among pure space builders.",d:"Backlog flat year on year; watch new orders"},
+{n:"Rocket Lab",t:"RKLB · Nasdaq",f:"Launch (Electron, Neutron), spacecraft and components",mc:"US$32–46bn",g:5,r:5,c:"Growth",th:"The only scaled US launch-plus-satellite challenger to SpaceX. Q3 2026 revenue was a record $268m (+73%) and backlog jumped $1.2bn to $3.57bn, with 16 Neutron missions sold. Q4 guide $270–290m. The catch: 40–80× sales and Neutron's first flight slipped to no earlier than 2027. Keep the position small.",d:"Neutron delay is the key risk"},
+{n:"OHB",t:"OHB · Xetra",f:"European satellite buses (Galileo, IRIS²), launch stake",mc:"≈ €5bn",g:4,r:3,c:"Core",th:"Germany's satellite champion and builder of the 18 MEO buses for the EU's IRIS² constellation (an order close to €1bn). Backlog hit a record €3.94bn (+26%), 9M revenue €913m (+11%), and FY guidance confirmed. Growth expected to accelerate from 2028. Shares already rose about 130%, and the free float is very small, so prices can gap.",d:"Illiquid; use limit orders"},
+{n:"Kongsberg Gruppen",t:"KOG · Oslo",f:"Missiles, air defence, KSAT satellite ground network",mc:"≈ NOK 300bn",g:5,r:3,c:"Core",th:"Defence-driven growth with a space kicker: Kongsberg Satellite Services runs one of the world's largest ground-station networks. Q3 2026 revenue NOK 11.3bn (+50%), EBIT up 66% at a 16.4% margin, and record backlog of NOK 174bn, which covers years of sales.",d:"Price in NOK adds currency risk"},
+{n:"MTU Aero Engines",t:"MTX · Xetra",f:"Engine modules and maintenance (MRO)",mc:"not verified",g:3,r:2,c:"Core",th:"Partner on the GTF and LEAP engines, with Europe's largest independent engine-maintenance business. 9M adjusted revenue €7.1bn (+13%), FCF +67% to €466m, and FY revenue guidance raised to €9.5–9.7bn. New-engine sales are capped by supply chains, but maintenance demand keeps rising.",d:"OEM growth only single-digit"},
+{n:"Airbus",t:"AIR · Xetra / Paris",f:"Commercial jets, defence and space systems",mc:"not verified",g:3,r:2,c:"Core",th:"Duopoly maker with a 9,310-aircraft backlog, which is roughly a decade of output. 9M revenue €50.6bn (+7%) and net income +36%. Its Space Systems unit builds the 340 new OneWeb satellites for Eutelsat and works on IRIS². FY guidance held at about 870 deliveries and €7.5bn adj. EBIT, but Q4 has to carry it.",d:"Back-end-loaded year; delivery risk"},
+{n:"Hensoldt",t:"HAG · Xetra",f:"Radar, optronics, space sensors",mc:"not verified",g:4,r:3,c:"Satellite",th:"Defence electronics and sensors, including space-based reconnaissance payloads. Q3 revenue €696m (up from €591m) at a 20.6% adj. EBITDA margin, and 2026 guidance raised to about €2.8bn. A sensor play on European rearmament, close to the space theme.",d:"Cash flow still negative YTD"},
+{n:"SpaceX",t:"SPCX · Nasdaq",f:"Launch (Falcon, Starship), Starlink, xAI",mc:"≈ US$1.9tn",g:5,r:5,c:"Speculative",th:"The industry leader. Starlink alone made $11.4bn revenue and $4.4bn operating profit in 2025. Listed 12 June 2026 at $135 with Trade Republic as a retail partner, and now about $138, below its June peak near $198. At about 57× sales and with xAI losses consolidated, you are paying for Starship and Starlink being near-certain wins.",d:"Valuation and xAI losses"}
+];
+const bar=(v,cls)=>'<div class="bar '+cls+'"><i style="width:'+(v*20)+'%"></i></div>';
+document.querySelector('#rank tbody').innerHTML=picks.map((p,i)=>'<tr><td class="rk">'+(i+1)+'</td><td class="co"><b>'+p.n+'</b><small>'+p.t+'</small></td><td data-l="Focus">'+p.f+'</td><td data-l="Market cap" class="nw">'+p.mc+'</td><td data-l="Growth / risk"><div class="meter"><span>Growth</span>'+bar(p.g,'')+'<span>Val. risk</span>'+bar(p.r,'r')+'</div></td><td data-l="Call"><span class="tag'+(p.c==='Speculative'||p.c==='Growth'?' spec':'')+'">'+p.c+'</span></td></tr>').join('');
+document.getElementById('cards').innerHTML=picks.map((p,i)=>'<div class="card"><h3>'+(i+1)+'. '+p.n+'</h3><div class="meta">'+p.t+' · '+p.mc+'</div><p>'+p.th+'</p><p class="meta">Watch: '+p.d+'</p></div>').join('');
+const src=[
+["Safran Q3 2026 revenue","https://www.safran-group.com/pressroom/safran-reports-its-third-quarter-2026-revenue-2026-10-23"],
+["Safran price and market cap (Investing.com)","https://uk.investing.com/equities/safran"],
+["MDA Space Q3 2026 results","https://www.morningstar.com/news/pr-newswire/20261105to89711/mda-space-reports-third-quarter-2026-results"],
+["Rocket Lab Q3 2026 (SEC 8-K)","https://www.sec.gov/Archives/edgar/data/0001819994/000181999426000073/rklb-11092026ex991.htm"],
+["SpaceX vs Rocket Lab vs AST (Motley Fool)","https://www.fool.com/investing/2026/11/05/spacex-vs-rocket-lab-vs-ast-spacemobile-3-space-st/"],
+["OHB 9M 2026 results","https://newspaceeconomy.ca/2026/11/13/ohb-nine-month-2026-results-revenue-backlog/?amp=1"],
+["Kongsberg Q3 2026","https://www.kongsberg.com/news/news-archive/2026/q3-2026-kongsberg-delivers-a-strong-third-quarter-with-a-record-high-order-backlog/"],
+["MTU 9M 2026","https://quartr.com/companies/mtu-aero-engines-ag_4349"],
+["Airbus 9M 2026 results","https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-reports-nine-month-9m-2026-results"],
+["Hensoldt Q3 2026","https://quartr.com/events/hensoldt-ag-hag-q3-2026_oq0gkunO"],
+["SpaceX valuation (Simply Wall St)","https://www.simplywall.st//company/id/b7e4b90b-97c3-4886-8951-186c545a9393"],
+["SpaceX IPO via Trade Republic (Börse Online)","https://www.boerse-online.de/nachrichten/aktien/trade-republic-laesst-kunden-beim-spacex-ipo-mitmachen-was-jetzt-wichtig-ist-20402250"],
+["AST SpaceMobile 10-Q","https://www.sec.gov/Archives/edgar/data/0001780312/000119312526342550/asts-20260630.htm"],
+["Oct 2026 space stock review (Eutelsat, OHB)","https://caseclosed.substack.com/p/october-2026-space-stock-review-part-588"],
+["Thales Q3 2026","https://www.thalesgroup.com/en/news-centre/events/investor-relations/q3-2026-order-intake-sales"],
+["Kepler top European A&D picks 2026","https://za.investing.com/news/stock-market-news/keplers-most-preferred-picks-top-european-aerospace--defence-stocks-for-2026-93CH-4082893"]];
+const el=document.getElementById('src');
+src.forEach(([t,u])=>{const p=document.createElement('p');p.style.margin='0 0 6px';const a=document.createElement('a');a.href=u;a.textContent=t;p.appendChild(a);el.appendChild(p)});
+}
+</script>
