@@ -1,0 +1,177 @@
+<title>Space &amp; Aerospace Picks</title>
+<meta name="claude:search" content="A ranked research list of satellite, space and aerospace manufacturing stocks for a European investor using Trade Republic. Shows eight picks with ticker, market cap, sector focus and a short long-term thesis, a scorecard chart of fundamentals, growth and valuation, a watchlist and research gaps. Similar to a broker research note or stock screener summary.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an investment research note
+   IDEA newspaper graphics desk scorecard of the space economy
+   PICTURE ranked stacked-bar scorecard: fundamentals, growth, valuation per pick
+   COLOUR pale pink ground, ink, teal leads, claret accent
+   TYPE Libre Franklin 800 + Libre Franklin
+   LAYOUT finding top left, scorecard full width, then pick rows, watchlist and gaps in two columns; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f3e9e4);--mute:light-dark(#5e544f,#b9aca5);--rule:light-dark(#e8c4ba,#3d302a);--card:light-dark(#fff1ec,#251c18);--teal:light-dark(#0d7680,#4fb3bb);--teal2:light-dark(#6fb0b5,#2d7f86);--teal3:light-dark(#b9d9db,#1d5459);--claret:light-dark(#990f3d,#e0567f)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(30px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;max-width:22ch}
+h2{font-weight:800;font-size:24px;line-height:1.15;letter-spacing:-.01em;margin:0 0 14px}
+.lede{font-size:17px;max-width:68ch;margin:0}
+.meta{color:var(--mute);font-size:13px;margin-top:10px}
+.warn{border-left:3px solid var(--claret);padding:8px 12px;background:var(--card);font-size:14px;margin-top:16px;max-width:80ch}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:14px}
+.key b{display:block;font-size:clamp(26px,3vw,34px);font-weight:800;line-height:1.1;white-space:nowrap}
+.key span{font-size:13px;color:var(--mute)}
+.score{margin-top:28px;border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:2em minmax(9em,13em) minmax(0,1fr) 3em;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule)}
+.rk{font-weight:800;font-size:20px;color:var(--claret)}
+.nm{font-weight:600;line-height:1.2}.nm small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.bar{display:flex;height:22px}
+.bar i{display:block;height:100%}
+.f{background:var(--teal)}.g{background:var(--teal2)}.v{background:var(--teal3)}
+.tot{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+.picks{display:grid;gap:0}
+.pick{display:grid;grid-template-columns:3.2em minmax(0,1fr) minmax(0,1.6fr);gap:20px;padding:20px 0;border-top:1px solid var(--rule)}
+.pick .n{font-weight:800;font-size:40px;line-height:1;color:var(--claret)}
+.pick h3{margin:0 0 4px;font-size:20px;font-weight:800;line-height:1.2}
+.facts{font-size:14px;color:var(--mute);margin:0}
+.facts b{color:var(--ink);font-weight:600}
+.pick p{margin:0 0 8px}
+.risk{font-size:14px;color:var(--mute)}
+.risk b{color:var(--claret)}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border:1px solid var(--rule);border-radius:3px;margin:6px 6px 0 0;background:var(--card)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 8px 8px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;font-size:13px;color:var(--mute)}
+ul{padding-left:1.1em;margin:0}li{margin-bottom:8px}
+.src{font-size:13px;color:var(--mute);columns:2;column-gap:40px}
+.src a{color:var(--teal);overflow-wrap:anywhere}
+a{color:var(--teal)}
+@media(max-width:820px){.top,.two{grid-template-columns:minmax(0,1fr)}.pick{grid-template-columns:2.4em minmax(0,1fr)}.pick .body{grid-column:2}.src{columns:1}}
+@media(max-width:600px){.row{grid-template-columns:1.6em minmax(0,1fr) 2.4em;row-gap:6px}.row .bar{grid-column:2/4;grid-row:2}.row .tot{grid-row:1;grid-column:3}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0}.stack td::before{content:attr(data-l);color:var(--mute);flex:none}}
+</style>
+
+<section class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Profitable builders beat pure-play hype in space for 2027</h1>
+      <p class="lede">Eight satellite and aerospace stocks a Trade Republic investor can research now. The top of the list favours companies that already earn money from engines, satellites and components, bought after their 2026 pullbacks. High-growth launch names follow, but they cost more.</p>
+      <p class="meta">Research run 9 Dec 2026 · prices and market caps are early-December snapshots from public sources and differ between them · not investment advice</p>
+    </div>
+    <div class="keys">
+      <div class="key"><b>€10.0bn</b><span>SES backlog, incl. €3.4bn from IRIS²</span></div>
+      <div class="key"><b>$3.57bn</b><span>Rocket Lab backlog, +52% in one quarter</span></div>
+      <div class="key"><b>+14.7%</b><span>Safran Q3 revenue growth</span></div>
+      <div class="key"><b>−40%</b><span>Karman from its Aug high despite 3 guidance raises</span></div>
+    </div>
+  </div>
+  <div class="score" id="score"></div>
+  <div class="legend"><span><i class="f"></i>Fundamentals</span><span><i class="g"></i>Growth</span><span><i class="v"></i>Valuation (higher = cheaper)</span><span>Each scored out of 10 by this research; total out of 30</span></div>
+  <p class="warn"><b>Trade Republic check:</b> all eight trade on Xetra, Euronext, Borsa Italiana, Nasdaq/NYSE or TSX, and names of this size are normally listed in Trade Republic's stock universe. This run could not log into the app, so availability was not confirmed there. Search each name or ISIN in the app before buying.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>The ranked list</h2>
+  <div class="picks" id="picks"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+  <div>
+    <h2>Watchlist: not ranked yet</h2>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Company</th><th>Why watch</th><th>Why not yet</th></tr></thead>
+      <tbody id="watch"></tbody>
+    </table></div>
+  </div>
+  <div>
+    <h2>Gaps and where to look next</h2>
+    <ul>
+      <li><b>Trade Republic availability</b> is inferred from listing venue, not confirmed in the app. Check MDA Space (TSX/NYSE) and Karman (NYSE) first, as smaller North American names are the most likely to be missing.</li>
+      <li><b>Valuation multiples are thin.</b> No reliable December P/E or EV/EBITDA was found for Safran, MDA or Karman. Compare these in Trade Republic's stock view, or on MarketScreener or Morningstar.</li>
+      <li><b>Rocket Lab–Iridium:</b> one source says Rocket Lab agreed in June 2026 to buy Iridium at about $8bn enterprise value. Other sources don't confirm it. Read RKLB's latest 10-Q before buying either stock.</li>
+      <li><b>Other sectors with the same tailwind:</b> European defence electronics (Hensoldt, Thales, Leonardo) and ground-segment and antenna suppliers. Morningstar rates Hensoldt undervalued against a €100 fair value.</li>
+      <li><b>ETF route:</b> a space or aerospace-and-defence UCITS ETF on Trade Republic gives diversified exposure without single-stock risk.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Sources</h2>
+  <div class="src" id="src"></div>
+</div></section>
+
+<script>
+{
+const P=[
+{n:"Safran",t:"SAF · Euronext Paris",isin:"FR0000073272",cap:"≈ $139bn",sec:"Aero engines (CFM LEAP), equipment, defence & space",f:9,g:7,v:6,
+th:"The best-quality business here. Every A320neo and 737 MAX flies on a CFM engine it co-builds, and spare parts and services earn steady income for decades after each sale. Q3 2026 revenue rose 14.7% to about €9.0bn, and management confirmed the full-year outlook it had raised in July. Shares fell about 6% after the print, which gives a better entry into a long-term compounder.",
+r:"French corporate surtax costs about €500m of free cash flow; supply-chain bottlenecks; airline cycle."},
+{n:"MDA Space",t:"MDA · TSX / NYSE",isin:"",cap:"≈ C$6.5bn",sec:"Satellite constellations, robotics (Canadarm), geo-intelligence",f:8,g:8,v:5,
+th:"A profitable satellite manufacturer, which is rare. Q3 revenue grew 22% to $498m and net income rose 26% to $60m. Its $3.9bn backlog covers 2027 and beyond, anchored by the C$1.1bn Globalstar constellation (Apple holds 20% of Globalstar) and Telesat Lightspeed. It is the cleanest way to own the build-out of satellites that connect directly to phones.",
+r:"Customer concentration; backlog dipped from $4.0bn as work turned into revenue; M&A rumours among customers."},
+{n:"Karman Holdings",t:"KRMN · NYSE",isin:"",cap:"≈ $4–5bn (estimate)",sec:"Space & missile subsystems: payload fairings, propulsion, structures",f:7,g:9,v:4,
+th:"A components supplier that sells to rocket makers and defence primes whoever wins the launch race. Backlog has more than doubled to $1.7bn, and it raised 2026 guidance for a third time to $755–760m revenue and about $226m adjusted EBITDA, a roughly 30% margin. The stock has fallen about 40% from its August high, while the consensus target is about $67 against a price in the low $30s.",
+r:"Growth by acquisition; still a premium multiple; short listing history."},
+{n:"Airbus",t:"AIR · Euronext Paris / Xetra",isin:"NL0000235190",cap:"≈ $172bn",sec:"Commercial aircraft, helicopters, Defence & Space (satellites)",f:8,g:6,v:5,
+th:"One of two companies that dominate passenger jets, with a backlog that runs for years and about 870 deliveries targeted for 2026. Nine-month net income rose 36% to €3.6bn. Airbus Defence & Space is a core IRIS² and military satellite supplier, so you get European space exposure inside a business that earns cash.",
+r:"Cash flow squeeze flagged in Q3; delivery delays from engine and supplier shortages; space unit is small within the group."},
+{n:"OHB SE",t:"OHB · Xetra",isin:"DE0005936124",cap:"≈ $4.0bn",sec:"Satellites (Galileo, Sentinel, IRIS²), Ariane parts, Rocket Factory Augsburg",f:6,g:7,v:5,
+th:"Germany's profitable satellite builder and a direct way to own European space independence. Nine-month operating performance rose 10% to €946m, and adjusted EBITDA rose 23%. Backlog is about €4bn, including roughly €1bn for 18 IRIS² platforms (its largest contract ever) and the €554m Sentinel-3 NG award.",
+r:"Very small free float (majority held by the Fuchs family and KKR), so the share price swings hard; Q2 net loss; fixed-price contracts."},
+{n:"Rocket Lab",t:"RKLB · Nasdaq",isin:"",cap:"≈ $30–45bn (sources conflict)",sec:"Small/medium launch (Electron, Neutron), spacecraft & components",f:5,g:10,v:2,
+th:"The fastest grower on the list and the main listed alternative to SpaceX. Q3 revenue rose 73% to a record $268m, and backlog jumped 52% to $3.57bn with 16 Neutron missions booked at a higher $70m base price. If Neutron flies in 2027, it moves into the medium-launch market and Rocket Lab becomes a full space-infrastructure company.",
+r:"Neutron delayed to 2027; Q3 loss of $80m; one source cites about 40× sales; only a third of backlog becomes revenue within 12 months."},
+{n:"SES",t:"SESG · Euronext Paris",isin:"LU0088087324",cap:"≈ €2bn",sec:"Satellite operator (GEO + MEO O3b mPOWER), merged with Intelsat",f:4,g:5,v:8,
+th:"A deep-value turnaround. The company is worth about €2bn and holds a €10bn backlog, with €3.4bn from IRIS², the second quarter of backlog growth this year and full-year guidance reiterated. The upside comes from lower debt after the Intelsat merger and from a re-rating as Europe pays for sovereign connectivity.",
+r:"High debt; declining legacy TV broadcast; Starlink price pressure."},
+{n:"Avio",t:"AVIO · Borsa Italiana",isin:"IT0005119810",cap:"≈ €1.3bn",sec:"Launchers (Vega-C), solid rocket motors, defence propulsion",f:4,g:6,v:5,
+th:"Europe's other launch-sovereignty play, alongside ArianeGroup. It controls Vega-C and the solid motors that Ariane 6 and missiles also need. Global rocket shortages and defence spending give it two sources of demand. It is the speculative small-cap on the list, sized for a satellite position.",
+r:"Launch failures and execution risk; reliance on ESA/government budgets; shares swing about 10% in a week."}
+];
+const W=[
+["SpaceX (SPCX)","IPO'd in June 2026 and was offered via Trade Republic. About $1.8tn, trading near its $135 IPO price.","Priced for perfection; you also get Starlink and xAI-style bets bundled in"],
+["Firefly Aerospace (FLY)","$1.3bn engine and engineering deal with AST SpaceMobile; about 7.5× sales","Loss-making; shares far below the $62 high"],
+["AST SpaceMobile (ASTS)","Direct-to-phone broadband; about $10.6bn","Q3 revenue missed; Barclays cut its target to $30; down more than 60% in 2026"],
+["Iridium (IRDM)","Up about 150% in 2026; owns Aireon; raised its dividend","Possible Rocket Lab takeover; EPS seen falling about 17%"],
+["Eutelsat (ETL)","OneWeb low-orbit network; European backing","Heavy debt and dilution; share price about €1.7"],
+["Hensoldt (HAG)","Sensors and space radar; Morningstar fair value €100","Defence, not pure space; delivery delays"]
+];
+const S=[
+["Safran Q3 2026 – Investing.com","https://uk.investing.com/news/stock-market-news/safran-q3-2026-slides-strong-revenue-growth-shares-fall-6-93CH-4927494"],
+["Airbus Q3 2026 transcript – Investing.com","https://www.investing.com/news/transcripts/earnings-call-transcript-airbus-q3-2026-results-show-steady-growth-stock-slips-93CH-4980530"],
+["MDA Space Q3 2026 results – PR Newswire","https://www.prnewswire.com/news-releases/mda-space-reports-third-quarter-2026-results-302930072.html"],
+["MDA valuation – MarketScreener","https://ca.marketscreener.com/quote/stock/MDA-SPACE-LTD-120977186/valuation/"],
+["Karman Q3 2026 – Finviz","https://finviz.com/news/418064/karman-matches-the-whisper-and-raises-guidance-again-as-backlog-hits-17-billion-but-shares-remain-deeply-below-trend"],
+["Karman Q3 2026 transcript – Benzinga","https://www.benzinga.com/news/26/11/62959050/karman-holdings-q3-2026-earnings-call-transcript"],
+["OHB Q3 2026 results – EQS","https://www.eqs-news.com/news/corporate/financial-results-q3-2026-strong-first-nine-months-with-profitable-growth/108aa4d7-0aca-4b70-bd76-f10cd8bd4cad_en"],
+["SES 9M/Q3 2026 results","https://www.ses.com/news/press-release/ses-delivers-solid-9-months-q3-2026-results-and-reiterates-fullyear-outlook"],
+["Rocket Lab Q3 2026 – StockTitan","https://www.stocktitan.net/articles/rocket-lab-q3-2026-earnings-backlog-neutron"],
+["Rocket Lab Q3 2026 – Benzinga","https://www.benzinga.com/markets/earnings/26/11/63071405/rocket-lab-q3-revenue-beat-eps-miss-company-signs-515-million-in-neutron-launch-deals"],
+["Rocket Lab valuation – Motley Fool","https://www.fool.com/investing/2026/09/30/rocket-lab-sold-kepler-a-dedicated-neutron-flight/"],
+["European space market caps – largestcapcompanies","https://largestcapcompanies.com/leading-space-exploration-and-aerospace-companies-by-market-cap/"],
+["SpaceX IPO lifts European space stocks – WHTC/Reuters","https://whtc.com/2026/05/21/space-stocks-go-into-orbit-as-musk-mega-ipo-nears-lift-off/"],
+["SpaceX IPO via Trade Republic – Börse Online","https://www.boerse-online.de/nachrichten/aktien/trade-republic-laesst-kunden-beim-spacex-ipo-mitmachen-was-jetzt-wichtig-ist-20402250.html"],
+["Space stocks December 2026 – MarketBeat","https://www.marketbeat.com/instant-alerts/list-promising-space-stocks-to-research-december-8th-2026-12-08/"],
+["Raumfahrt-Aktien 2026 – aktiencheck","https://aktiencheck.de/artikel/die-besten-raumfahrt-aktien-2026-iridium-viasat-ohb-spacex-rocket-lab"],
+["Raumfahrt-Aktien – finanzwissen","https://finanzwissen.de/aktien/industrie/raumfahrt/"],
+["Firefly – Motley Fool","https://www.fool.com/coverage/better-buy/2026/12/08/ast-spacemobile-vs-firefly-aerospace-which-space-infrastructure-stock-is-a-better-buy-for-2027/"],
+["AST SpaceMobile – MarketBeat","https://marketbeat.com/instant-alerts/price-ast-spacemobile-nasdaq-asts-stock-jumps-11-heres-why-2026-12-08"],
+["Iridium Q3 – Motley Fool","https://fool.com/investing/2026/10/24/rocket-lab-buying-iridium-which-just-beat-earnings"],
+["Avio / European launch – GAM","https://cdn.gam.com/en/our-thinking/european-equities-blog/beyond-spacex"],
+["Hensoldt – Morningstar","https://global.morningstar.com/en-eu/stocks/hensoldt-has-rebounded-is-defense-stock-still-buy"]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("score").innerHTML=P.map((p,i)=>{const t=p.f+p.g+p.v;return `<div class="row"><span class="rk">${i+1}</span><span class="nm">${esc(p.n)}<small>${esc(p.t.split(" · ")[0])}</small></span><span class="bar" title="F ${p.f} · G ${p.g} · V ${p.v}"><i class="f" style="width:${p.f/30*100}%"></i><i class="g" style="width:${p.g/30*100}%"></i><i class="v" style="width:${p.v/30*100}%"></i></span><span class="tot">${t}</span></div>`}).join("");
+document.getElementById("picks").innerHTML=P.map((p,i)=>`<article class="pick"><div class="n">${i+1}</div><div><h3>${esc(p.n)}</h3><p class="facts"><b>${esc(p.t)}</b><br>Market cap ${esc(p.cap)}${p.isin?`<br>ISIN ${esc(p.isin)}`:""}</p><span class="tag">${esc(p.sec)}</span></div><div class="body"><p>${esc(p.th)}</p><p class="risk"><b>Risks:</b> ${esc(p.r)}</p></div></article>`).join("");
+document.getElementById("watch").innerHTML=W.map(w=>`<tr><td data-l="Company"><b>${esc(w[0])}</b></td><td data-l="Why watch">${esc(w[1])}</td><td data-l="Why not yet">${esc(w[2])}</td></tr>`).join("");
+document.getElementById("src").innerHTML=S.map(s=>`<p><a href="${esc(s[1])}">${esc(s[0])}</a></p>`).join("");
+}
+</script>
