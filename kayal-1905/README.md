@@ -15,6 +15,26 @@ every texture, model, animation, sound effect and note of music is generated pro
 > **RAAPAKAL (രാപ്പകൽ, "night and day") — Kerala, 1957.** The game has a new name and has moved fifty years on. The 1905 game, with its nine missions,
 > is kept complete on the `kayal-1905-final` branch. The 1957 game is free roam for now, and the story will come later.
 
+## Version 23 — the renderer: soft shadows, fog, motion blur, wet streets
+
+- **ACES filmic tone mapping:** the reference ACES curve (fitted RRT + ODT with its colour matrices) in place of the
+  rough one-line approximation.
+- **Volumetric fog:** worked out along each view ray from the depth of the frame: thick near the ground and thinning
+  with height, a drifting mist low over fields and water at dawn, dusk and night, and light scattered toward the
+  sun, so haze glows when you look into it. (The old god rays still stream from the sun.)
+- **Motion blur:** from the camera's movement, by reprojecting every pixel with last frame's camera; the player and
+  what they ride stay sharp. On from Medium; the first thing dropped if the frame rate sags.
+- **Soft directional shadows:** rotated Poisson-disk filtering on Medium; on High and Ultra, PCSS, so a shadow is
+  crisp where it touches and soft further away.
+- **Procedural noise and normal mapping:** lime plaster, pitted laterite, tile courses, wood grain and road grit get
+  fine relief from noise, turned into normals in the shader, on top of the photo textures' own normal maps.
+- **Roughness and rain:** surfaces darken and turn glossy in the rain, walls in runs; puddles stand on roads and
+  paving, smooth enough to mirror the sky and the lamps.
+- **Clear coat:** red-oxide floors are waxed under a clear coat; vehicles keep theirs.
+- **Planar reflection:** the backwaters' mirror reflection is sharper (512 / 1024 / 1536 by quality).
+- **Higher-poly meshes:** rounder posts, pillars, pots and fruit on High and Ultra.
+- **Emissive bloom:** vehicle lamps, street lamps and reflections in puddles bloom.
+
 ## Version 22 — toward a realistic look (first pass)
 
 - **Light and colour:** the old grade lifted the blacks into a haze, cut the colour and laid a heavy warm filter

@@ -1,5 +1,6 @@
 // Sky, sun & moon, time of day, monsoon weather, rain, fireflies.
 import * as THREE from 'three';
+import { WET } from './weather.js';
 import { G, QUALITY } from './state.js';
 import { TEX } from './textures.js';
 import { clamp, lerp, smoothstep, damp, makeRng } from './util.js';
@@ -142,7 +143,7 @@ export class Env {
     sc.left = -R; sc.right = R; sc.top = R; sc.bottom = -R; sc.near = 1; sc.far = 420;
     this.sun.shadow.bias = -0.0005;
     this.sun.shadow.normalBias = 0.09;
-    this.sun.shadow.radius = 1.6;
+    this.sun.shadow.radius = q.softShadow ? 2.6 : 1.6;           // texels (the PCSS path widens it as needed)
     scene.add(this.sun); scene.add(this.sun.target);
 
     // shared uniforms for custom shaders (grass, water)
@@ -221,7 +222,7 @@ export class Env {
   }
 
   setTime(h) { this.hour = ((h % 24) + 24) % 24; }
-  setRain(v, instant = false) { this.rainTarget = v; if (instant) { this.rain = v; this.wet = v; } }
+  setRain(v, instant = false) { this.rainTarget = v; if (instant) { this.rain = v; this.wet = v; WET.value = v; } }
 
   update(dt, camera, focus) {
     if (!this.frozen) this.hour = (this.hour + dt * this.dayRate) % 24;
@@ -229,6 +230,7 @@ export class Env {
     this.rain = damp(this.rain, this.rainTarget, 0.25, dt);
     if (Math.abs(this.rain - this.rainTarget) < 0.01) this.rain = this.rainTarget;
     this.wet = this.rain > this.wet ? damp(this.wet, this.rain, 0.5, dt) : damp(this.wet, this.rain, 0.03, dt);
+    WET.value = this.wet;
     const rain = this.rain;
 
     // interpolate keys

@@ -7,6 +7,7 @@ import { getHeight } from './heightfield.js';
 import { addBox, addPlatform, addRamp, addCircle, addInterior, groundAt, pointInBox, onPlatform } from './physics.js';
 import { REAL, hasReal, realMaterial } from './assets.js';
 import { weathered } from './weather.js';
+import { G, QUALITY } from './state.js';
 
 export function makeMaterials() {
   const std = (o) => new THREE.MeshStandardMaterial({ roughness: 0.9, metalness: 0, vertexColors: true, ...o });
@@ -48,6 +49,8 @@ function baseMaterials(std) {
     jali: std({ map: TEX.jali, roughness: 0.75, side: THREE.DoubleSide }),
     tin: std({ map: TEX.tin, roughness: 0.55, metalness: 0.35, side: THREE.DoubleSide }),
     paint: std({ roughness: 0.8 }),
+    // red-oxide floors, polished by bare feet for years: a waxed clear coat over the pigment
+    oxide: new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.42, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.08, envMapIntensity: 1.0 }),
     brass: std({ color: 0xffffff, roughness: 0.32, metalness: 0.55, emissive: 0x3a2606, emissiveIntensity: 0.6 }),
     leaf: std({ map: TEX.leaves, alphaTest: 0.4, side: THREE.DoubleSide, roughness: 0.9 }),
     net: std({ map: TEX.net, transparent: true, alphaTest: 0.2, side: THREE.DoubleSide, depthWrite: false }),
@@ -55,6 +58,8 @@ function baseMaterials(std) {
 }
 
 const TILE = 150, STILE = 50, SMALL = 1.25;
+// rounder posts, pots and pillars on High and Ultra
+const hi = () => (QUALITY[G.quality]?.detail || 1) > 1;
 export class Builder {
   constructor() {
     this.g = {};
@@ -87,7 +92,7 @@ export class Builder {
     return this;
   }
   cyl(mat, rt, rb, h, x, y, z, o = {}) {
-    const geo = new THREE.CylinderGeometry(rt, rb, h, o.seg || 8, 1, o.open || false);
+    const geo = new THREE.CylinderGeometry(rt, rb, h, o.seg || (hi() ? 16 : 8), 1, o.open || false);
     const m = this.m.clone().multiply(TRS(x, y + h / 2, z, o.rx || 0, o.ry || 0, o.rz || 0));
     if (!o.rx && !o.rz && !o.ghost) { const p = this.world(x, y, z); this.solids.push([1, p.x, p.y, p.z, Math.max(rt, rb), h, 0, 0]); }
     this.gb(mat, !o.big && Math.max(rt, rb) * 2 < SMALL && h < SMALL).add(geo, m, o.col, o.uv || [Math.max(1, Math.round(rb * 3)), Math.max(1, h / 2)]);
@@ -95,7 +100,7 @@ export class Builder {
     return this;
   }
   sphere(mat, r, x, y, z, o = {}) {
-    const geo = new THREE.SphereGeometry(r, o.seg || 8, o.rings || 6);
+    const geo = new THREE.SphereGeometry(r, o.seg || (hi() ? 16 : 8), o.rings || (hi() ? 10 : 6));
     const m = this.m.clone().multiply(TRS(x, y, z, 0, 0, 0, o.sx || 1, o.sy || 1, o.sz || 1));
     if (!o.ghost) { const p = this.world(x, y - r * (o.sy || 1), z); this.solids.push([1, p.x, p.y, p.z, r * Math.max(o.sx || 1, o.sz || 1) * 0.9, 2 * r * (o.sy || 1), 0, 0]); }
     this.gb(mat, !o.big && r * 2 * Math.max(o.sx || 1, o.sy || 1, o.sz || 1) < SMALL).add(geo, m, o.col, [1, 1]);

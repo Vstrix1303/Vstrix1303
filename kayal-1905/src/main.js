@@ -1,5 +1,6 @@
 // RAAPAKAL — Kerala, 1957. Entry point & main loop.
 import * as THREE from 'three';
+import { installSoftShadows } from './shadows.js';
 import * as PHYS from './physics.js';
 import { Ride } from './vehicles.js';
 import { Human, CAST } from './human.js';
@@ -79,6 +80,7 @@ async function boot() {
     for (const k of ['medium', 'high', 'ultra']) QUALITY[k] = { ...QUALITY[k], ao: false, msaa: 0, reflection: Math.min(QUALITY[k].reflection, 256), grass: Math.round(QUALITY[k].grass * 0.55), shadow: Math.min(QUALITY[k].shadow, 2048) };
   }
   const q = QUALITY[G.quality];
+  installSoftShadows(q.softShadow ? (G.quality === 'high' || G.quality === 'ultra' ? 2 : 1) : 0);
   // how far people are drawn, how far they cast shadows, how often the shadow map is redrawn
   const light = G.integrated || G.quality === 'low' || G.quality === 'medium';
   G.viewPeople = G.quality === 'low' ? 60 : G.integrated ? 70 : light ? 85 : 115;

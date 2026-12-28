@@ -8,6 +8,7 @@ import { ROADS, getHeight } from './heightfield.js';
 import { REAL, hasReal, realMaterial } from './assets.js';
 import { addCircle } from './physics.js';
 import { makeRng } from './util.js';
+import { weathered } from './weather.js';
 
 const TAR = { main: 5.0, north: 4.2, quay: 5.0, ptMain: 5.0, ptCross: 4.2, ptEast: 3.8 };
 
@@ -56,7 +57,7 @@ export function buildTarRoads(scene) {
   g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
   g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
   g.setIndex(idx); g.computeVertexNormals(); g.computeBoundingSphere();
-  const mat = hasReal() && REAL.asphalt ? realMaterial('asphalt', { repeat: 1, ao: 0.4, tint: [0.46, 0.44, 0.42] }) : new THREE.MeshStandardMaterial({ map: drawnAsphalt(), vertexColors: true, roughness: 0.92 });
+  const mat = weathered(hasReal() && REAL.asphalt ? realMaterial('asphalt', { repeat: 1, ao: 0.4, tint: [0.46, 0.44, 0.42] }) : new THREE.MeshStandardMaterial({ map: drawnAsphalt(), vertexColors: true, roughness: 0.92 }), 'road');
   mat.polygonOffset = true; mat.polygonOffsetFactor = -2; mat.polygonOffsetUnits = -2;
   const road = new THREE.Mesh(g, mat);
   road.receiveShadow = true; road.layers.set(1);

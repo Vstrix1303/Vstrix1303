@@ -4,10 +4,12 @@
 // No extra textures: world position, the terrain's height map and a little noise.
 import { heightTex, GLSL_HUV } from './terrain.js';
 
-const KIND = { wall: 0, laterite: 1, roof: 2, wood: 3, thatch: 4 };
+const KIND = { wall: 0, laterite: 1, roof: 2, wood: 3, thatch: 4, road: 5 };
+// how wet the world is (the weather sets it; shared by every weathered material)
+export const WET = { value: 0 };
 
 const PARS = /* glsl */`
-uniform sampler2D uWHeight; uniform float uWKind;
+uniform sampler2D uWHeight; uniform float uWKind, uWet;
 varying vec3 vWWP; varying vec3 vWWN;
 float wHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float wNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
@@ -54,7 +56,39 @@ const APPLY = /* glsl */`
     float old = wFbm(vWWP.xz * 0.5 + 9.0);
     wc = mix(wc, wc * vec3(0.62, 0.6, 0.56), smoothstep(0.4, 0.75, old) * 0.6);
   }
+  // rain: everything that faces the sky soaks first and darkens; walls take it in runs; on roads and paving the
+  // water stands in the dips as puddles, smooth enough to mirror the sky
+  float up = clamp(vWWN.y, 0.0, 1.0);
+  float runs = smoothstep(0.35, 0.75, wNoise(vec2(along * 2.2, vWWP.y * 0.35 - uWet * 3.0)));
+  wWet = uWet * mix(runs * 0.7, 1.0, up);
+  if (uWKind > 4.5 || (uWKind > 0.5 && uWKind < 1.5 && up > 0.9)) {
+    float pd = wFbm(vWWP.xz * 0.28 + 3.0) + 0.15 * wNoise(vWWP.xz * 2.1);
+    wPuddle = smoothstep(0.62 - uWet * 0.18, 0.66 - uWet * 0.18, pd) * smoothstep(0.25, 0.6, uWet) * up;
+  }
+  wc *= mix(1.0, uWKind > 4.5 ? 0.55 : uWKind > 2.5 ? 0.62 : 0.7, wWet);
+  wc = mix(wc, wc * 0.5, wPuddle);
   diffuseColor.rgb = wc;
+}
+`;
+
+// fine relief from the same noise, as a height field turned into a normal by its screen derivatives: lime plaster
+// is never flat, laterite is pitted, old timber has grain; puddles are flat water
+const RELIEF = /* glsl */`
+{
+  float along = abs(vWWN.x) > abs(vWWN.z) ? vWWP.z : vWWP.x;
+  vec2 hp = vec2(along, vWWP.y);
+  float bh = 0.0;
+  if (uWKind < 0.5) bh = (wFbm(hp * 5.0) * 0.6 + wNoise(hp * 23.0) * 0.4) * 0.012;
+  else if (uWKind < 1.5) bh = (wNoise(hp * 9.0) * 0.7 + wNoise(hp * 31.0) * 0.3) * 0.02 * (1.0 - vWWN.y * 0.5);
+  else if (uWKind < 2.5) bh = wFbm(vWWP.xz * 1.7) * 0.03;
+  else if (uWKind < 3.5) bh = wNoise(vec2(hp.x * 3.0, hp.y * 45.0)) * 0.005;
+  else if (uWKind > 4.5) bh = wNoise(vWWP.xz * 6.0) * 0.012;
+  bh *= 1.0 - wPuddle;
+  vec3 vp = -vViewPosition, dpx = dFdx(vp), dpy = dFdy(vp);
+  float dhx = dFdx(bh), dhy = dFdy(bh);
+  vec3 r1 = cross(dpy, normal), r2 = cross(normal, dpx);
+  float det = dot(dpx, r1);
+  normal = normalize(abs(det) * normal - sign(det) * (dhx * r1 + dhy * r2));
 }
 `;
 
@@ -66,12 +100,14 @@ export function weathered(mat, kind) {
     prev?.call(mat, sh, r);
     sh.uniforms.uWHeight = { value: heightTex };
     sh.uniforms.uWKind = { value: k };
+    sh.uniforms.uWet = WET;
     sh.vertexShader = sh.vertexShader
       .replace('#include <common>', '#include <common>\nvarying vec3 vWWP; varying vec3 vWWN;')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvWWP = (modelMatrix * vec4(transformed, 1.0)).xyz; vWWN = normalize(mat3(modelMatrix) * objectNormal);');
     sh.fragmentShader = sh.fragmentShader
-      .replace('#include <common>', '#include <common>\n' + PARS + GLSL_HUV + '\nfloat wRough = 0.0;')
-      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = max(roughnessFactor, wRough);')
+      .replace('#include <common>', '#include <common>\n' + PARS + GLSL_HUV + '\nfloat wRough = 0.0, wWet = 0.0, wPuddle = 0.0;')
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = max(roughnessFactor, wRough);\nroughnessFactor = mix(roughnessFactor, 0.22, wWet * 0.85); roughnessFactor = mix(roughnessFactor, 0.03, wPuddle);')
+      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + RELIEF)
       .replace('#include <map_fragment>', '#include <map_fragment>\nwRough = 0.0;\n' + APPLY);
   };
   const key = mat.customProgramCacheKey?.bind(mat);

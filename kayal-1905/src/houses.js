@@ -152,7 +152,7 @@ export function hall(b, cx, cz, W, D, y0, H, o = {}) {
   if (!skip.has('back')) wall(b, mat, cx - hw, cz - hd, cx + hw, cz - hd, y0, H, ops('back', W), { ...wo, out: -1 });
   if (!skip.has('left')) wall(b, mat, cx - hw, cz - hd, cx - hw, cz + hd, y0, H, ops('left', D), { ...wo, out: -1 });
   if (!skip.has('right')) wall(b, mat, cx + hw, cz - hd, cx + hw, cz + hd, y0, H, ops('right', D), { ...wo, out: 1 });
-  b.box('paint', W - 0.3, 0.03, D - 0.3, cx, y0, cz, { col: o.floor || [0.42, 0.18, 0.13] });
+  b.box(o.floor ? 'paint' : 'oxide', W - 0.3, 0.03, D - 0.3, cx, y0, cz, { col: o.floor || [0.42, 0.18, 0.13] });
   b.box(o.ceilMat || 'plank', W - 0.2, 0.08, D - 0.2, cx, y0 + H - 0.08, cz, { tile: 1.2, col: o.ceilCol || [0.62, 0.5, 0.4] });   // a ceiling, so the roof's underside is never seen from inside
   b.platform(cx, cz, hw, hd, y0);
   b.interior(cx, cz, hw - 0.1, hd - 0.1, y0 + H - 0.1, y0);
@@ -188,7 +188,7 @@ export function house(b, x, z, ry, o = {}) {
   b.place(x, z, ry);
   const y0 = 0.5, hw = w / 2, hd = d / 2, pw = w + ov * 2 - 0.5, pd = d + ov * 2 - 0.5;
   b.box('laterite', pw, 2.0, pd, 0, -1.5, 0);
-  b.box('paint', w - 0.26, 0.03, d - 0.26, 0, y0, 0, { col: mud ? [0.5, 0.36, 0.24] : [0.42, 0.18, 0.13] });
+  b.box(mud ? 'paint' : 'oxide', w - 0.26, 0.03, d - 0.26, 0, y0, 0, { col: mud ? [0.5, 0.36, 0.24] : [0.42, 0.18, 0.13] });
   b.platform(0, 0, pw / 2, pd / 2, y0);
   const dx = o.doorX || 0;
   const F = o.shopfront ? [{ at: hw + dx, w: Math.min(3.6, w * 0.58), kind: 'door', h: 2.25, leaf: false }] : [{ at: hw + dx, w: 1.15, kind: 'door' }];
@@ -277,7 +277,7 @@ export function kettu(b, x, z, ry, o = {}) {
   const hw = W / 2, hd = D / 2, cd = courts[0].cd, wf = hd - cd / 2;
   b.place(x, z, ry);
   b.box('laterite', W + V * 2, 2.2, D + V * 2, 0, -1.6, 0);
-  b.box('paint', W - 0.3, 0.03, D - 0.3, 0, y0, 0, { col: [0.4, 0.17, 0.12] });
+  b.box('oxide', W - 0.3, 0.03, D - 0.3, 0, y0, 0, { col: [0.4, 0.17, 0.12] });
   b.platform(0, 0, hw + V, hd + V, y0);
   const wo = { t, dado: DADO };
   const wins = (len, skip) => { const r = []; const n = Math.max(1, Math.round(len / 3.6)); for (let i = 0; i < n; i++) { const at = (i + 0.5) * len / n; if (!skip || Math.abs(at - len / 2) > skip) r.push({ at, w: 0.95, kind: 'window' }); } return r; };
@@ -428,7 +428,7 @@ export function nasraniHouse(b, x, z, ry) {
   b.place(x, z, ry);
   b.box('laterite', 12, 2.0, 7.5, 0, -1.5, 0); b.box('laterite', 6.4, 2.0, 6.4, -2.8, -1.5, 5.9); b.box('laterite', 6.8, 2.0, 3.2, 3.0, -1.5, 4.3);
   b.platform(0, 0, 6, 3.75, y0); b.platform(-2.8, 5.9, 3.2, 3.2, y0); b.platform(3.0, 4.3, 3.4, 1.6, y0);
-  b.box('paint', 9.7, 0.03, 5.2, 0, y0, 0, { col: [0.42, 0.18, 0.13] }); b.box('paint', 4.1, 0.03, 5.3, -2.8, y0, 5.35, { col: [0.42, 0.18, 0.13] });
+  b.box('oxide', 9.7, 0.03, 5.2, 0, y0, 0, { col: [0.42, 0.18, 0.13] }); b.box('oxide', 4.1, 0.03, 5.3, -2.8, y0, 5.35, { col: [0.42, 0.18, 0.13] });
   wall(b, 'wall', -5, -2.75, 5, -2.75, y0, h, [{ at: 2.5, w: 0.9, kind: 'window' }, { at: 7.5, w: 0.9, kind: 'window' }], { ...wo, out: -1 });
   wall(b, 'wall', 5, -2.75, 5, 2.75, y0, h, [{ at: 2.75, w: 0.9, kind: 'window' }], { ...wo, out: 1 });
   wall(b, 'wall', -0.6, 2.75, 5, 2.75, y0, h, [{ at: 2.0, w: 1.2, kind: 'door' }, { at: 4.3, w: 0.9, kind: 'window' }], { ...wo, out: 1 });

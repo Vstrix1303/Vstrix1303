@@ -87,7 +87,7 @@ export function shophouse57(b, x, z, ry, w, d, seed) {
   const y0 = 0.5, hw = w / 2, hd = d / 2, g1 = 3.1, g2 = 2.7, wash = WASH[seed % WASH.length], shut = SHUT[(seed >> 1) % SHUT.length];
   const dado = wash.map((c) => c * 0.62), wo = { col: wash, dado, shutter: shut };
   b.box('laterite', w + 0.6, 2.0, d + 1.8, 0, -1.5, 0.5); b.platform(0, 0.5, (w + 0.6) / 2, (d + 1.8) / 2, y0);
-  b.box('paint', w - 0.26, 0.03, d - 0.26, 0, y0, 0, { col: [0.5, 0.17, 0.12] });                  // red-oxide floor
+  b.box('oxide', w - 0.26, 0.03, d - 0.26, 0, y0, 0, { col: [0.5, 0.17, 0.12] });                  // red-oxide floor
   wall(b, 'wall', -hw, hd, hw, hd, y0, g1, [{ at: hw, w: w * 0.74, kind: 'door', h: 2.55, leaf: false }], { ...wo, out: 1 });
   wall(b, 'wall', -hw, -hd, hw, -hd, y0, g1, [], { ...wo, out: -1 });
   wall(b, 'wall', -hw, -hd, -hw, hd, y0, g1, [], { ...wo, out: -1 });
