@@ -152,6 +152,7 @@ async function boot() {
   const base = { view: G.viewPeople, shadowP: G.shadowPeople, every: G.shadowEvery };
   const degrade = (st) => {
     if (post.bloom) post.bloom.enabled = st < 1;
+    if (post.motion) post.motion.enabled = st < 1 && G.motionBlur !== false;
     G.shadowEvery = st >= 2 ? 3 : st >= 1 ? 2 : base.every;
     water.enabled = st < 2 && !!water.wantEnabled;
     G.viewPeople = st >= 2 ? Math.min(base.view, 65) : base.view;

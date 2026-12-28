@@ -292,7 +292,10 @@ export class Env {
     }
     this.hemi.groundColor.copy(c.hemi).multiplyScalar(0.55).lerp(new THREE.Color(0.2, 0.15, 0.09), 0.35);
     this.scene.fog.color.copy(c.fog);
-    this.scene.fog.density = fogD;
+    this.fogD = fogD;
+    // the post pass draws the real atmosphere; the materials keep only a trace of the old flat fog (and all of it
+    // when screen effects are off)
+    this.scene.fog.density = G.safeRender ? fogD : fogD * 0.3;
     // the shadow map follows the player in whole texels of its own grid (in the light's frame, not the world's),
     // so shadow edges stay put instead of crawling and jumping as you walk
     {
